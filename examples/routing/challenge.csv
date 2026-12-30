@@ -1,0 +1,49 @@
+family,language,priority,expected,subject
+vat_exception,en,normal,billing,Can a charity get the VAT removed from this invoice?
+carrier_damage,en,high,delivery,The courier brought a shattered lamp
+authenticator_clock,en,low,access,OTP expired before the countdown hit zero
+refund_bank,en,normal,billing,Can the refund go to another bank?
+workplace_sso,en,high,access,Sign in works everywhere except the office network
+warehouse_hold,en,low,delivery,Please hold my package at the depot
+free_trial,en,low,billing,Will you charge me when the demo ends?
+screen_reader,en,high,review,The login screen is unreadable with a screen reader
+tax_and_access,en,normal,review,Please correct my invoice and reset my password
+voided_sale,en,low,review,Ignore the payment issue now I need a human
+unavailable_color,en,normal,review,When will walnut be in stock again?
+pickup_pin,en,high,review,Verification code for courier handover never came
+instalments,ar,normal,billing,ممكن اقسط الباقي بعد ما دفعت مقدم؟
+neighbor_conflict,ar,high,delivery,المندوب رفض يطلع الدور الخامس
+login_typo,ar,low,access,كل ما اكتب الباسورد بيقول غلط
+cash_change,ar,low,billing,الباقي لسه مرجعليش من الكاشير
+city_limit,ar,normal,delivery,التوصيل متاح لاسوان يوم الجمعة؟
+device_limit,ar,high,access,تسجيل الدخول بيوقف عند عدد الأجهزة
+bulk_receipt,ar,normal,billing,محتاج فواتير كل فروعنا في ملف واحد
+return_fee,ar,high,review,عايز استرد فلوسي ومصاريف الشحن كمان
+new_supplier,ar,low,review,بنقدم لكم عرض توريد ازاي؟
+otp_and_card,ar,high,review,كود التحقق صحيح بس الدفع اترفض
+former_driver,ar,low,review,مشكلة المندوب اتحلت محتاج اشتكي من المنتج
+no_details,ar,normal,review,حد يرد عليا لو سمحتوا
+stale_phone,arabizi,high,access,7esaby ma2fool mn yom ma 8ayart el mobile
+tip,arabizi,normal,delivery,el mandob talab tips zeyada
+coupon,arabizi,low,billing,el coupon ma5asamsh 7aga
+statement_copy,arabizi,normal,billing,3ayz fatora PDF lel sherkah
+order_days,arabizi,high,delivery,el sh7na ba2alha 10 ayam fel ma5zan
+keyboard,arabizi,low,access,kalmet el ser mesh betetketeb bel 3araby
+deposit,arabizi,high,billing,dafa3t 3arboon w el system katib zero
+rent,arabizi,normal,review,fe ta2geer bel yom?
+reschedule_payment,arabizi,low,review,dafa3t embaare7 w el tawseel et2agel tany
+prior_credit,arabizi,high,review,et5asam abl keda bas delwa2ty el app by2fel
+offer_terms,arabizi,normal,review,el offer da lel kol wala lel new users
+driver_and_auth,arabizi,low,review,el mandob mestany w 7esaby ma2fool
+compromised_session,switch,high,access,حد دخل من browser تاني please reset
+tax_rounding,switch,normal,billing,في فرق قرشين في ال invoice total
+wrong_carrier,switch,low,delivery,tracking فتح موقع شركة تانية
+foreign_card,switch,low,billing,ينفع payment ببطاقة من بره مصر؟
+office_gate,switch,high,delivery,Please ask المندوب to call security
+password_rules,switch,normal,access,هو ال password لازم يبقى فيه symbol؟
+weekend,switch,high,delivery,Is there توصيل on Saturday
+auth_and_bill,switch,low,review,login blocked ومحتاج الفاتورة حالا
+promo_translate,switch,normal,review,ترجمة payment على الصفحة فيها غلط
+size_and_cost,switch,high,review,عايز exchange و refund للفرق
+business_hours,switch,low,review,الفرع open لحد امتى؟
+unclear_pin,switch,normal,review,OTP ولا رقم الطلب اللي اديه للكابتن؟
