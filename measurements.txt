@@ -1,0 +1,8 @@
+Windows-10-10.0.19045-SP0 Intel64 Family 6 Model 78 Stepping 3, GenuineIntel 3.12.10
+id 8 / 8
+priority 8 / 8
+email 8 / 8
+queue 7 / 8
+T05 expected billing got delivery
+ms [14.8484, 15.8824, 17.2004, 17.1845, 14.4532, 40.0794, 16.8877, 14.0559, 14.4311, 15.1286, 14.1588]
+median 15.129 ms, sample variance 56.709 ms^2
