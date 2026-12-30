@@ -99,7 +99,7 @@ async function processBatch(enableSample){
   $('search').value=$('priority').value='';
   $('filter').hidden=!triage;
   $('filter').replaceChildren(new Option('All queues',''),new Option('Needs review','flag'),...labels.slice(1).map(q=>new Option(cap(q),q)));
-  $('status').textContent=(sample?'Sample tickets':files.length+' selected file(s)')+' · '+rows.length+' validated · '+(triage?'Emails masked · Subjects omitted':'Priority audit · Only IDs and priorities kept');
+  $('status').textContent=(sample?'Sample tickets':files.length+(files.length===1?' selected file':' selected files'))+' · '+rows.length+' validated · '+(triage?'Emails masked · Subjects omitted':'Priority audit · Only IDs and priorities kept');
   $('intro').hidden=true;$('review').hidden=false;step(1);page=0;draw();
   window.scrollTo(0,0);document.querySelector('#review h1').focus({preventScroll:true});
  }catch(e){error(e.message)}
@@ -163,7 +163,7 @@ $('reset').onclick=()=>reset(true);$('back').onclick=()=>reset(false);
 $('next').onclick=()=>{
  $('scope').textContent='All '+rows.length+' tickets will be included, regardless of filters. '+(triage?'Corrections are applied. Emails stay masked and subjects are excluded.':'Includes only ticket IDs and priorities.');
  const n=rows.filter(flagged).length;
- $('pending').textContent=n?n+' still need review. Unconfirmed mixed suggestions will be exported as “review”.':'';
+ $('pending').textContent=n?n+(n===1?' ticket needs':' tickets need')+' review. Unconfirmed mixed suggestions will be exported as “review”.':'';
  $('feedback').textContent='';step(2);$('exports').showModal();
 };
 $('return').onclick=()=>$('exports').close();$('exports').onclose=()=>step(1);
