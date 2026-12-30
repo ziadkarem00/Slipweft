@@ -24,6 +24,9 @@ fn respond(stream: &mut TcpStream, status: &str, mime: &str, body: &[u8]) {
     let _ = stream.write_all(body);
 }
 fn request(stream: &mut TcpStream, state: &Session) -> Option<()> {
+    // Winsock may inherit the listener's nonblocking mode. Wait for the browser's
+    // first bytes even if the TCP handshake completes before the request arrives.
+    stream.set_nonblocking(false).ok()?;
     stream.set_read_timeout(Some(Duration::from_secs(5))).ok()?;
     stream
         .set_write_timeout(Some(Duration::from_secs(5)))
@@ -201,6 +204,16 @@ pub fn serve(auto: bool) -> Result<(), String> {
             }
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
                 thread::sleep(Duration::from_millis(20))
+            }
+            Err(e)
+                if matches!(
+                    e.kind(),
+                    std::io::ErrorKind::ConnectionAborted
+                        | std::io::ErrorKind::ConnectionReset
+                        | std::io::ErrorKind::Interrupted
+                ) =>
+            {
+                continue
             }
             Err(_) => return Err("Local connection failed.".into()),
         }

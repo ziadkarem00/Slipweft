@@ -1,6 +1,8 @@
 """Run the actual local server and exercise the embedded workflow without a browser."""
 import json
 import subprocess
+import socket
+import time
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -14,6 +16,12 @@ try:
     session = urlsplit(app.stdout.readline().strip())
     assert session.hostname == "127.0.0.1" and session.fragment
     origin = "http://" + session.netloc
+    # A browser can connect before it sends headers.
+    with socket.create_connection((session.hostname, session.port), timeout=5) as sock:
+        time.sleep(0.15)
+        sock.sendall(f"GET / HTTP/1.1\r\nHost: {session.netloc}\r\nConnection: close\r\n\r\n".encode())
+        with sock.makefile("rb") as response:
+            assert b"Try sample tickets" in response.read()
     assert b"Try sample tickets" in opener.open(origin, timeout=10).read()
 
     def post(path, data=None, source=origin, expected=200):
