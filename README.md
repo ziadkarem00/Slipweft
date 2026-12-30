@@ -2,14 +2,14 @@
 
 **Sort support tickets on your Windows PC.** Import ticket files, review suggested queues and download a clean spreadsheet or report. No sign-in, API key or terminal required.
 
-[**Download Slipweft for Windows x64**](https://github.com/ziadkarem00/Slipweft/releases/download/v1.0.0/Slipweft-v1.0.0-windows-x64.zip) · [SHA-256 checksum](https://github.com/ziadkarem00/Slipweft/releases/download/v1.0.0/SHA256SUMS.txt) · [Watch the short demo](docs/demo.gif)
+[**Download Slipweft for Windows x64**](https://github.com/ziadkarem00/Slipweft/releases/download/v1.1.0/Slipweft-v1.1.0-windows-x64.zip) · [SHA-256 checksum](https://github.com/ziadkarem00/Slipweft/releases/download/v1.1.0/SHA256SUMS.txt) · [Watch the short demo](docs/demo.gif)
 
 ![Slipweft showing file selection, sample tickets and the two available workflows](docs/import.png)
 
 ## Start here
 
 1. Right-click the downloaded ZIP and choose **Extract All**. Open the extracted folder and double-click **slipweft.exe**. The app opens in your default browser. Keep the tab open.
-2. Click **Try sample tickets**. You’ll see eight synthetic tickets. Choose **Needs review** in the queue filter. On T05, change **Delivery** to **Billing** because the customer wants a refund.
+2. Click **Try sample tickets**. You’ll see eight synthetic tickets. Choose **Needs review** in the queue filter. On T05, select **Billing** because the customer wants a refund.
 3. Click **Export tickets** and choose **CSV** for a spreadsheet, **JSON** for another app or **Markdown** for a report. Find the file in browser downloads. Filters affect the view only. Exports include all tickets.
 
 Use **Start over** for a new batch or **Quit** to end the local session. The executable is portable and unsigned. Check the published checksum before running it. The application does not require administrator rights.
@@ -27,9 +27,15 @@ Drag files onto the import area or use **Choose files**. Select **Review tickets
 
 Use non-sensitive, unique IDs of up to 80 ASCII letters, digits, dots, dashes or underscores. Priorities are high, normal or low. The app stops on invalid data and identifies the file and record to fix. Use UTF-8, up to 20 files, 500 KiB each, 2 MB total and 2,000 tickets. Each file can have up to 10,001 lines. CSV supports 64 columns. Triage subjects are limited to 4,096 bytes.
 
-### What needs human review?
+### Multilingual routing and private preview
 
-Triage uses a small offline naïve Bayes classifier trained on six synthetic examples. It suggests Billing, Access or Delivery. Unknown or tied topics go to review. When a subject contains words from multiple queues, the app flags the suggestion. Confirm it, choose a different queue, or leave the ticket for review. Unconfirmed mixed tickets export as `review`. Always check the source before acting.
+Desktop triage matches [local phrases](examples/routing/train.csv) in English, Egyptian Arabic, Arabizi and mixed-language subjects. Try [multilingual.csv](examples/routing/multilingual.csv) from the ZIP. A single matching queue is suggested. Conflicting queues, unknown topics and recognized uncertainty markers default to **Needs review**. Unsupported spellings can still produce mistakes. Check each suggestion before acting.
+
+Open **Queues & private preview** before importing. Add up to five queues such as `returns` with comma-separated phrases like `exchange, تبديل, tabdeel`. Each name uses 2–24 English letters, digits or dashes and begins with a letter. Use up to 12 distinct phrases per queue. Settings last until Start over or reload.
+
+**Preview original subjects** is off by default. Opting in shows potentially sensitive text on screen. Back to import, Start over, Quit and reload clear that preview. The server keeps only projected ticket rows for downloads and validates queue choices against the current batch. Desktop CSV, Markdown and JSON omit subjects even after preview.
+
+[Desktop evaluation by language and priority](docs/routing.md) · [Original CLI evaluation](#does-it-work)
 
 ### Your data
 

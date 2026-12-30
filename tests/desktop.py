@@ -49,6 +49,10 @@ try:
         assert b"redacted" in out and b"@" not in out and b"Refund" not in out
         if fmt == "json":
             assert json.loads(out)[4]["queue"] == "billing"
+    post("export", {"id": sample["id"], "queues": ["invented"]*8, "format":"json"}, expected=422)
+    for rule in [{"name":"review","phrases":"exchange"}, {"name":"../x","phrases":"abc"},
+                 {"name":"returns","phrases":"الفَاتُورَة"}, {"name":"ops","phrases":"x|"}]:
+        post("process", {"mode":"triage", "sample": True, "custom":[rule]}, expected=422)
     post("clear")
     post("export", {"id": sample["id"]}, expected=422)
     post("quit")

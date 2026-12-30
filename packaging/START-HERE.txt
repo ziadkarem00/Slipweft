@@ -1,19 +1,22 @@
-SLIPWEFT 1.0  |  Support inbox for Windows x64
+SLIPWEFT 1.1  |  Support inbox for Windows x64
 
 1. Extract all files from the ZIP. Double-click slipweft.exe.
 2. Click Try sample tickets. A private session opens in your default browser.
 
 Try it
   Choose Needs review under All queues.
-  T05 asks for a refund on a delayed shipment. Change Delivery to Billing.
+  T05 asks for a refund on a delayed shipment. Choose Billing.
   Leave T04 for review if you are unsure.
   Click Export tickets and choose CSV, JSON or Markdown.
 
 Use your own files
   Click Start over. Drag a CSV file into the box or click Choose files.
+  Try multilingual.csv for Arabic and Arabizi examples.
   Refer to sample.csv or select File requirements for Markdown and text.
   Select Ticket triage for queue suggestions, or Priority audit for ID and
   priority checks. Click Review tickets. Check every suggested queue.
+  Open Queues & private preview for optional subject display and extra queues.
+  English, Egyptian Arabic and Arabizi phrase matching can miss unfamiliar wording.
   Use non-sensitive IDs. Original files remain unchanged.
 
 Privacy
