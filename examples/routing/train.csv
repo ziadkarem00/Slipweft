@@ -1,0 +1,9 @@
+family,queue,phrases
+card_debit,billing,charge|charged|billed|payment|payments|اتخصم|خصموا|الدفع|دفعت|et5asam|etkhasam|daf3|dafa3t
+credit_return,billing,refund|refunded|استرداد|استرجاع فلوسي|ارجع فلوسي|فلوسي ترجع|استرد فلوسي|arga3 floosy|arga3 flosy|flosy terga3
+tax_document,billing,invoice|invoices|billing|فاتورة|الفاتورة|فواتير|fatora|fatoora|elfatora
+credential,access,password|passcode|reset|الباسورد|باسورد|كلمة السر|كلمه المرور|el password|el basword|kalmet el ser
+entry,access,login|log in|sign in|locked out|تسجيل الدخول|ادخل حسابي|ادخل علي حسابي|الحساب مقفول|7esaby ma2fool|ad5ol 3ala 7esaby|adkhol 3ala 7esaby
+otp,access,verification code|otp|كود التحقق|رمز الدخول|كود التفعيل|kod el taf3eel
+fulfillment,delivery,parcel|shipping|shipment|delivery|courier|tracking|شحنة|الشحنة|الشحن|التوصيل|المندوب|تتبع|sh7na|she7na|elsh7na|tawseel|el mandob|el sha7n
+address_edit,delivery,shipping address|عنوان التوصيل|3enwan el tawseel

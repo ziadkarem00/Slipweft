@@ -35,6 +35,12 @@
 <div class="panel presets"><h2>Choose a workflow</h2>
 <label><input type="radio" name="mode" value="triage" checked><i data-icon="route"></i><span><b>Ticket triage</b>Suggest queues, flag uncertain tickets and mask email addresses.</span></label>
 <label><input type="radio" name="mode" value="audit"><i data-icon="check"></i><span><b>Priority audit</b>Check for duplicate IDs and invalid priorities. Export only IDs and priorities.</span></label>
+<details id="settings"><summary>Queues &amp; private preview</summary>
+<p>English, Egyptian Arabic and Arabizi. Access, Billing and Delivery are included.</p>
+<div id="custom"></div><button id="addQueue" class="link">+ Add a queue</button>
+<p>Use specific phrases separated by commas. Multiple matching queues go to review. These settings last until Start over or reload.</p>
+<label id="consent"><input type="checkbox" id="preview" autocomplete="off"><span><b>Preview original subjects</b>May show personal details on screen. Never included in exports.</span></label>
+</details>
 <button class="primary" id="run" disabled>Review tickets<i data-icon="arrow"></i></button>
 <small id="ready" role="status">Choose files or try the sample to begin.</small>
 </div>
@@ -49,7 +55,7 @@
 <div class="scroll"><table><thead id="columns"></thead><tbody id="records"></tbody></table></div>
 <div class="row pages"><button id="prev" class="plain">Previous</button><span id="page"></span><button id="more" class="plain">Next</button></div>
 </div></section>
-<footer><span><i data-icon="shield"></i>Local processing · Files stay on this device</span><span>Slipweft &nbsp; / &nbsp; v1.0</span></footer>
+<footer><span><i data-icon="shield"></i>Local processing · Files stay on this device</span><span>Slipweft &nbsp; / &nbsp; v1.1</span></footer>
 </main>
 <dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
 <h2 id="helpTitle">How Slipweft works</h2>
@@ -62,7 +68,7 @@ priority: high
 email: a@example.invalid
 subject: Refund request</pre>
 <p>Use unique IDs (letters A–Z, digits, dots, dashes or underscores) without personal data. Priority must be high, normal or low. Priority audit needs only ID and priority.</p>
-<p><b>2. Review.</b> Ticket triage uses a small local naïve Bayes model trained on six examples. Check each suggestion against your original files. Choose a queue to correct it, or leave it for review. No messages are sent.</p>
+<p><b>2. Review.</b> Ticket triage matches local English, Egyptian Arabic and Arabizi phrases. Unknown, mixed or uncertain requests need review. Enable private preview before importing if you need subjects on screen. Check each suggestion against your original files. Choose a queue to correct it, or leave it for review. No messages are sent.</p>
 <p><b>3. Export.</b> Download the full batch, including filtered-out rows. Subjects and extra fields are omitted. Emails are masked in triage. Reloading clears the view. Quit ends the session.</p>
 <a href="/example.csv" download="tickets.csv"><i data-icon="down"></i>Download example CSV</a></dialog>
 <dialog id="exports" aria-labelledby="exportTitle"><form method="dialog"><button class="close" aria-label="Back to review">×</button></form><h2 id="exportTitle">Export your tickets</h2><p id="scope"></p><p id="pending"></p><div id="formats"></div><p id="feedback" role="status"></p><button class="link" id="return">Return to review</button></dialog>

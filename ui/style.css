@@ -99,3 +99,15 @@ td span{font-size:13px;font-weight:600;border-radius:6px;padding:3px 10px;backgr
 @media(max-width:900px){.layout{grid-template-columns:1fr 1fr;gap:14px}.panel:not(.sheet){padding:20px}.bar,main{padding-inline:20px}ol li:not(:last-child):after{width:15px;margin:0 9px}.inputs .row{flex-wrap:wrap;gap:5px}label{padding-left:12px}label i{display:none}}
 @media(max-width:740px){.bar{grid-template-columns:1fr auto;height:auto;padding-block:14px;row-gap:18px}ol{grid-row:2;grid-column:1/3;justify-content:center}.layout{grid-template-columns:1fr;margin-top:24px}.lead{font-size:15px}.brand{font-size:24px}.actions{gap:10px}.actions i{display:none}.stats{grid-template-columns:1fr 1fr;gap:6px}.stats div{padding:8px;font-size:13px}.heading{align-items:start;flex-direction:column;margin-bottom:14px}.heading h1{font-size:38px;margin-bottom:0}.tools{gap:8px;display:grid;grid-template-columns:1fr 1fr}.tools input,.tools span{grid-column:1/3;width:100%}footer{flex-wrap:wrap}.sheet{overflow:visible}.scroll{overflow:visible}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border-top:1px solid var(--line)}td{padding:0;border:none;align-self:center}td:before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);margin-bottom:6px}td select{width:100%;min-width:0}td:last-child{grid-column:1/3}dialog{padding:25px 18px}h2{font-size:23px}}
 
+#settings{margin:4px 0 16px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--sage)}
+#settings p{margin:9px 0;font-size:13px}
+#settings fieldset{border:0;padding:4px 0;min-width:0}
+#settings fieldset input{padding:9px;width:100%;margin:3px 0;border:1px solid #9eaea7;border-radius:7px}
+#settings fieldset button{color:var(--copper)}
+#consent{margin:12px 0 0;padding:11px 42px 11px 13px}
+#consent input{top:12px}
+.subject{font-weight:400;color:var(--muted);white-space:pre-wrap;max-height:110px;overflow:auto;overflow-wrap:anywhere}
+.stats div,td select{overflow-wrap:anywhere;min-width:0}
+.stats div{min-height:68px}
+@media(max-width:740px){td:first-child:has(.subject){grid-column:1/3}td{min-width:0}}

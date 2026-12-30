@@ -19,6 +19,37 @@ for(const item of document.querySelectorAll('[data-icon]')){
  item.setAttribute('aria-hidden','true');
  item.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[item.dataset.icon]+'"/></svg>';
 }
+const custom=$('custom');
+$('addQueue').onclick=()=>{
+ if(custom.children.length>=5)return;
+ const box=make('fieldset','');
+ const name=make('input',''),terms=make('input',''),remove=make('button','Remove');
+ name.placeholder='Queue name, e.g. returns';name.maxLength=24;
+ terms.placeholder='exchange, تبديل, tabdeel';terms.dir='auto';
+ for(const [el,title] of [[name,'Queue name'],[terms,'Routing phrases']]){
+  el.setAttribute('aria-label',title);el.autocomplete='off';el.spellcheck=false;
+ }
+ remove.onclick=()=>{box.remove();$('addQueue').disabled=false};
+ box.append(name,terms,remove);custom.append(box);name.focus();
+ $('addQueue').disabled=custom.children.length>=5;
+};
+function rules(){
+ return [...custom.children].map(box=>({name:box.children[0].value,phrases:box.children[1].value.split(/[,،]/).join('|')}));
+}
+function wipe(){
+ $('preview').checked=false;
+ for(const row of rows)delete row.context;
+ $('records').replaceChildren();
+}
+window.addEventListener('pagehide',wipe);
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)location.reload();
+ else $('preview').checked=false;
+});
+document.querySelectorAll('[name=mode]').forEach(el=>el.onchange=()=>{
+ $('settings').hidden=el.value==='audit';
+ if($('settings').hidden)$('preview').checked=false;
+});
 const key=location.hash.slice(1)||sessionStorage.getItem('session');
 if(location.hash){sessionStorage.setItem('session',key);history.replaceState(null,'','/')}
 let files=[],rows=[],page=0,batchId,triage,sample,busy=false;
@@ -48,7 +79,7 @@ function ask(title,description,yes){
 }
 $('exit').onclick=async()=>{
  if(!await ask('Quit Slipweft?','This clears the local session. Files you already downloaded will stay on your device.','Quit'))return;
- clearInterval(timer);sessionStorage.clear();await api('quit').catch(()=>{});
+ wipe();clearInterval(timer);sessionStorage.clear();await api('quit').catch(()=>{});
  files=[];rows=[];document.body.replaceChildren(make('main','Slipweft is closed. You can close this tab.'));
 };
 $('guide').onclick=$('how').onclick=()=>$('help').showModal();
@@ -93,13 +124,13 @@ async function processBatch(enableSample){
     catch{throw Error('File '+(input.length+1)+' could not be read. Save it as UTF-8 and try again.')}
     input.push({text,ext:f.name.split('.').pop().toLowerCase()});
   }
-  const result=await (await api('process',{files:input,sample:enableSample,mode})).json();
-  sample=enableSample;triage=mode==='triage';batchId=result.id;
-  rows=result.rows.map((r,i)=>({...r,original:r.queue,mixed:result.mixed[i],confirmed:false}));
+  const result=await (await api('process',{files:input,sample:enableSample,mode,preview:$('preview').checked,custom:mode==='triage'?rules():[]})).json();
+  sample=enableSample;triage=mode==='triage';batchId=result.id;labels=['review',...result.labels];
+  rows=result.rows.map((r,i)=>({...r,context:result.subjects?.[i],reason:result.reasons[i],original:r.queue,mixed:result.mixed[i],confirmed:false}));
   $('search').value=$('priority').value='';
   $('filter').hidden=!triage;
   $('filter').replaceChildren(new Option('All queues',''),new Option('Needs review','flag'),...labels.slice(1).map(q=>new Option(cap(q),q)));
-  $('status').textContent=(sample?'Sample tickets':files.length+(files.length===1?' selected file':' selected files'))+' · '+rows.length+' validated · '+(triage?'Emails masked · Subjects omitted':'Priority audit · Only IDs and priorities kept');
+  $('status').textContent=(sample?'Sample tickets':files.length+(files.length===1?' selected file':' selected files'))+' · '+rows.length+' validated · '+(triage?(result.subjects?'Private preview · Subjects excluded from downloads':'Emails masked · Subjects hidden'):'Priority audit · Only IDs and priorities kept');
   $('intro').hidden=true;$('review').hidden=false;step(1);page=0;draw();
   window.scrollTo(0,0);document.querySelector('#review h1').focus({preventScroll:true});
  }catch(e){error(e.message)}
@@ -114,8 +145,8 @@ function summary(){
  $('stats').replaceChildren(...stats.map(([label,n])=>{const div=make('div','');div.append(make('strong',n),label);return div}));
  const mixed=rows.some(r=>r.mixed&&!r.confirmed);
  $('notice').textContent=!triage?'IDs are unique and all priorities are valid.':mixed?
- (sample?'T05 mentions a refund and a delayed shipment. Check Delivery against the refund request.':'Some subjects match multiple queues. Check the original ticket before choosing a queue.')+' Confirm or change flagged suggestions.':
- needs?'Unrecognized or tied subjects need review. Choose a queue or keep them marked for review.':'Check suggestions against your source files before exporting.';
+ (sample&&labels.length===4?'T05 matches both Billing and Delivery.':'Some subjects match multiple queues. Check the original ticket before choosing a queue.')+' Select a queue or leave the ticket for review.':
+ needs?'Unrecognized or uncertain subjects need review. Choose a queue or keep them marked for review.':'Check suggestions against your source files before exporting.';
 }
 function draw(){
  summary();
@@ -135,7 +166,11 @@ function draw(){
  for(const r of selected.slice(page*20,page*20+20)){
   const tr=make('tr','');
   function addCell(content){const cell=make('td','');cell.dataset.label=cols[tr.children.length];cell.append(content);tr.append(cell)}
-  addCell(r.id);
+  const identity=make('div',r.id);
+  if(r.context){
+    const subject=make('div',r.context);subject.dir='auto';subject.className='subject';identity.append(subject);
+  }
+  addCell(identity);
   const priority=make('span',cap(r.priority));priority.className=r.priority;addCell(priority);
   if(triage){
    addCell(r.email);
@@ -144,8 +179,8 @@ function draw(){
    select.value=r.queue;
    const update=()=>{r.queue=select.value;r.confirmed=true;draw();const target=[...$('records').querySelectorAll('select')].find(s=>s.ariaLabel===select.ariaLabel);(target||$('filter')).focus({preventScroll:true})};
    select.onchange=update;addCell(select);
-   if(r.mixed&&!r.confirmed){const confirm=make('button','Mixed · Confirm '+cap(r.queue));confirm.className='link';confirm.onclick=update;addCell(confirm)}
-   else if(r.queue==='review'){const badge=make('span','Needs review');badge.className='flag';addCell(badge)}
+   if(r.mixed&&!r.confirmed){const badge=make('span','Mixed intents');badge.className='flag';addCell(badge)}
+   else if(r.queue==='review'){const badge=make('span',r.confirmed?'Needs review':cap(r.reason));badge.className='flag';addCell(badge)}
    else addCell(r.confirmed?(r.queue===r.original?'Confirmed':'Corrected'):'Suggested');
   }else addCell('Validated');
   $('records').append(tr);
@@ -155,15 +190,15 @@ for(const id of ['search','priority','filter'])$(id).oninput=()=>{page=0;draw()}
 $('prev').onclick=()=>{page--;draw()};$('more').onclick=()=>{page++;draw()};
 async function reset(clear){
  if((clear||rows.some(r=>r.confirmed))&&!await ask(clear?'Start over?':'Return to import?','This discards this review and its corrections. Downloaded files are unchanged.','Continue'))return;
- try{await api('clear')}catch(e){error(e.message);return}
- error('');rows=[];$('records').replaceChildren();if(clear){files=[];document.querySelector('[value=triage]').checked=true}
+ wipe();try{await api('clear')}catch(e){draw();error(e.message);return}
+ error('');rows=[];$('records').replaceChildren();if(clear){files=[];custom.replaceChildren();$('settings').hidden=false;$('settings').open=false;$('addQueue').disabled=false;document.querySelector('[value=triage]').checked=true}
  selection();$('review').hidden=true;$('intro').hidden=false;step(0);document.querySelector('#intro h1').focus();
 }
 $('reset').onclick=()=>reset(true);$('back').onclick=()=>reset(false);
 $('next').onclick=()=>{
  $('scope').textContent='All '+rows.length+' tickets will be included, regardless of filters. '+(triage?'Corrections are applied. Emails stay masked and subjects are excluded.':'Includes only ticket IDs and priorities.');
  const n=rows.filter(flagged).length;
- $('pending').textContent=n?n+(n===1?' ticket needs':' tickets need')+' review. Unconfirmed mixed suggestions will be exported as “review”.':'';
+ $('pending').textContent=n?n+(n===1?' ticket needs':' tickets need')+' review. Unresolved tickets will be exported as “review”.':'';
  $('feedback').textContent='';step(2);$('exports').showModal();
 };
 $('return').onclick=()=>$('exports').close();$('exports').onclose=()=>step(1);
