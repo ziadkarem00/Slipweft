@@ -1,0 +1,10 @@
+require id priority email subject
+unique id
+lower priority
+oneof priority high normal low
+redact email
+classify subject queue
+keep id priority email queue
+export json
+export csv
+export md

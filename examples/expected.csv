@@ -1,0 +1,9 @@
+id,priority,email,queue
+T01,high,[redacted],billing
+T02,low,[redacted],access
+T03,normal,[redacted],delivery
+T04,high,[redacted],review
+T05,normal,[redacted],billing
+T06,low,[redacted],billing
+T07,high,[redacted],access
+T08,low,[redacted],delivery

@@ -1,0 +1,6 @@
+require id priority
+unique id
+lower priority
+oneof priority low normal high
+keep id priority
+export json

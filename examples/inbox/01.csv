@@ -1,0 +1,7 @@
+id,priority,email,subject
+T01,HIGH,a@example.invalid,"Duplicate charge, card billed twice"
+T02,Low,b@example.invalid,Reset my login
+T03,normal,c@example.invalid,Parcel tracking stalled
+T04,high,d@example.invalid,Need wheelchair assistance
+T05,normal,e@example.invalid,Refund for delayed shipment
+T06,low,f@example.invalid,Missing invoice
