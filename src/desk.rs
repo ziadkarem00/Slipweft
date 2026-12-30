@@ -1,10 +1,10 @@
 use serde_json::{json, Value};
-use slipweft::{parse, provider::Bayes, run, Batch};
+use slipweft::{parse, run, Batch};
 use std::collections::BTreeSet;
 
 #[derive(Default)]
 pub struct Desk {
-    current: Option<(String, Batch)>,
+    current: Option<(String, Batch, BTreeSet<String>)>,
     serial: u64,
 }
 
@@ -82,12 +82,14 @@ impl Desk {
         let mut rows = Vec::new();
         let mut ids = BTreeSet::new();
         let mut total = 0;
-        let mut model = Bayes::default();
-        if triage {
-            for row in parse("csv", include_str!("../examples/training.csv"))? {
-                model.teach(&row["label"], &row["text"]);
-            }
-        }
+        let model = crate::router::Router::new(if triage {
+            &data["custom"]
+        } else {
+            &Value::Null
+        })?;
+        let preview = triage && data["preview"] == true;
+        let mut subjects = Vec::new();
+        let mut reasons = Vec::new();
         let mut mixed = Vec::new();
         for (n, (ext, text)) in files.iter().enumerate() {
             let text = text.trim_start_matches('\u{feff}');
@@ -142,7 +144,12 @@ impl Desk {
                     if row["subject"].len() > 4096 {
                         return Err(format!("{at}: shorten the subject to 4,096 bytes."));
                     }
-                    mixed.push(model.mixed(&row["subject"]));
+                    let reason = model.decision(&row["subject"]).1;
+                    mixed.push(reason == "mixed");
+                    reasons.push(reason);
+                    if preview {
+                        subjects.push(row["subject"].clone());
+                    }
                 }
                 rows.push(row);
             }
@@ -154,12 +161,15 @@ impl Desk {
         };
         self.serial += 1;
         let id = self.serial.to_string();
-        let body = json!({"rows":batch.rows,"mixed":mixed,"id":id});
-        self.current = Some((id, batch));
+        let mut body = json!({"rows":batch.rows,"mixed":mixed,"id":id,"labels":model.labels,"reasons":reasons});
+        if preview {
+            body["subjects"] = json!(subjects);
+        }
+        self.current = Some((id, batch, model.labels));
         Ok(body.to_string().into_bytes())
     }
     pub fn export(&self, data: &Value) -> Result<Vec<u8>, String> {
-        let (id, batch) = self.current.as_ref().ok_or("Run the workflow again.")?;
+        let (id, batch, labels) = self.current.as_ref().ok_or("Run the workflow again.")?;
         if data["id"].as_str() != Some(id) {
             return Err("This batch changed. Run it again.".into());
         }
@@ -171,7 +181,7 @@ impl Desk {
             }
             for (row, label) in rows.iter_mut().zip(edits) {
                 let q = label.as_str().ok_or("Select a queue.")?;
-                if !matches!(q, "billing" | "access" | "delivery" | "review") {
+                if q != "review" && !labels.contains(q) {
                     return Err("Invalid queue.".into());
                 }
                 row.insert("queue".into(), q.into());
@@ -196,7 +206,7 @@ fn test_desk() {
     let sample = json!({"mode":"triage","sample":true});
     let result: Value = serde_json::from_slice(&d.process(&sample).unwrap()).unwrap();
     assert_eq!(result["mixed"][4], true);
-    assert_eq!(result["rows"][4]["queue"], "delivery");
+    assert_eq!(result["rows"][4]["queue"], "review");
     assert!(!result.to_string().contains("example.invalid"));
     let request = json!({"id":"1","queues":vec!["billing";8],"format":"json"});
     assert!(d.export(&request).is_ok());

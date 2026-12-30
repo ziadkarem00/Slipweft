@@ -1,0 +1,49 @@
+family,language,priority,expected,subject
+renewal,en,high,billing,Annual renewal charged at the old rate
+backup_device,en,normal,access,How do I log in on a replacement tablet?
+handoff,en,low,delivery,Can the courier leave it with my neighbor?
+tax_name,en,normal,billing,Wrong company name on our invoice
+new_sim,en,high,access,OTP going to a recycled phone number
+locker,en,low,delivery,Move my parcel to a locker please
+fee_appeal,en,low,billing,Please waive my late fee
+suspension,en,normal,access,They suspended my profile
+joint_case,en,high,review,Login failed and I was charged for a trial
+conditional,en,normal,review,Refund or replacement?
+non_support,en,low,review,Is there a student program?
+two_tasks,en,high,review,Check tracking and resend my verification code
+renewal,ar,normal,billing,اتخصم مني اشتراك السنة الجديدة بالسعر القديم
+backup_device,ar,high,access,عايز ادخل حسابي من تابلت تاني
+handoff,ar,low,delivery,ينفع المندوب يسيبها عند الجيران؟
+tax_name,ar,high,billing,اسم الشركة غلط في الفَاتُورَة
+new_sim,ar,low,access,كود التحقق بيروح لرقمي القديم
+locker,ar,normal,delivery,استلم الشحنة من الخزنة ازاي
+fee_appeal,ar,normal,billing,ممكن تلغوا غرامة التأخير
+suspension,ar,high,access,الحساب مقفول من ساعة البلاغ
+joint_case,ar,low,review,الباسورد مش شغال و اتخصم مبلغ
+conditional,ar,high,review,استرد فلوسي ولا استبدل المنتج
+non_support,ar,normal,review,بتقدموا تدريب للطلبة؟
+two_tasks,ar,low,review,عايز تتبع للطلب و كود التفعيل
+renewal,arabizi,low,billing,et5asam eshterak el sana b se3r 8alat
+backup_device,arabizi,normal,access,ezay ad5ol 3ala 7esaby men tablet tany
+handoff,arabizi,high,delivery,el mandob yseebha 3and el geran
+tax_name,arabizi,low,billing,el esm 8alat 3ala elfatora
+new_sim,arabizi,normal,access,kod el taf3eel byro7 le ra2m adeem
+locker,arabizi,high,delivery,el sh٧na momken troo7 locker
+fee_appeal,arabizi,high,billing,3ayez el8y 8aramet el ta2eer
+suspension,arabizi,low,access,7esaby ma2fool ba3d el report
+joint_case,arabizi,normal,review,7esaby ma2fool w et5asam menny
+conditional,arabizi,low,review,arga3 flosy wala abadel
+non_support,arabizi,high,review,fe tadrib lel talaba
+two_tasks,arabizi,normal,review,el sh7na fen w kod el taf3eel fen
+renewal,switch,high,billing,ليه ال renewal charged بالسعر القديم
+backup_device,switch,low,access,جهازي اتغير ازاي اعمل login
+handoff,switch,normal,delivery,can المندوب leave it downstairs
+tax_name,switch,low,billing,اسم الشركة في ال invoice ناقص
+new_sim,switch,high,access,OTP بيروح للخط القديم
+locker,switch,normal,delivery,عايز استلم ال parcel من locker
+fee_appeal,switch,normal,billing,ممكن cancel late fees
+suspension,switch,low,access,profile بتاعي suspended
+joint_case,switch,high,review,مش قادر اعمل login و اتخصم مبلغ
+conditional,switch,normal,review,refund ولا تبديل
+non_support,switch,low,review,عندكم internship في الصيف
+two_tasks,switch,high,review,فين الشحنة وعايز reset للرقم

@@ -1,0 +1,37 @@
+family,language,priority,expected,subject
+currency,en,high,billing,My payment went through in euros instead of pounds
+recovery_link,en,normal,access,Expired password recovery link
+split_box,en,low,delivery,Only one parcel arrived from a set of three
+return_shipping,en,normal,delivery,Do I need to print a shipping label?
+statement,en,low,billing,Can I get a monthly statement?
+security,en,high,access,Someone changed my login overnight
+combined,en,normal,review,Need both an invoice and a courier pickup
+catalog,en,high,review,Does the blue version come in size ten
+negated,en,low,review,This is not a billing ticket
+currency,ar,low,billing,دفعت بالجنيه واتحسبت بالدولار
+recovery_link,ar,high,access,لينك تغيير كلمة السر انتهى
+split_box,ar,normal,delivery,الشحنة وصلت ناقصة كرتونة
+return_shipping,ar,high,delivery,اطبع ملصق الشحن بنفسي؟
+statement,ar,normal,billing,محتاج كشف حساب الشهر اللي فات
+security,ar,low,access,حد غير الباسورد امبارح
+combined,ar,high,review,محتاج الفاتورة و رقم المندوب
+catalog,ar,low,review,عندكم مقاس اكبر باللون الازرق
+negated,ar,normal,review,السؤال مش عن الدفع
+currency,arabizi,normal,billing,dafa3t bel geneh leh dollar
+recovery_link,arabizi,low,access,link taghyeer kalmet el ser expired
+split_box,arabizi,high,delivery,el she7na na2sa carton
+return_shipping,arabizi,low,delivery,atba3 sticker el sha7n ezay
+statement,arabizi,high,billing,momken kashf 7esab shahry
+security,arabizi,normal,access,7ad 8ayar el basword embare7
+combined,arabizi,low,review,3ayez el fatora w el mandob ma3 ba3d
+catalog,arabizi,normal,review,fe ma2as akbar azra2
+negated,arabizi,high,review,msh 3an el tawseel
+currency,switch,high,billing,ال payment اتسجل بعملة تانية
+recovery_link,switch,normal,access,Password recovery link انتهت صلاحيته
+split_box,switch,low,delivery,One item missing من الشحنة
+return_shipping,switch,normal,delivery,محتاجة return label للطرد
+statement,switch,low,billing,عايز statement عن الشهر ده
+security,switch,high,access,مين غير ال password فجأة
+combined,switch,normal,review,send الفاتورة and tracking number
+catalog,switch,high,review,موجود size أكبر بالازرق
+negated,switch,low,review,مش بخصوص ال invoice
