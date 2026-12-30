@@ -1,0 +1,10 @@
+[package]
+name = "slipweft"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Local document workflows for support triage"
+
+[dependencies]
+csv = "1.4"
+serde_json = "1"
