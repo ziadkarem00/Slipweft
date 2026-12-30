@@ -17,6 +17,13 @@ def read(name):
 
 
 train, held = read("train.csv"), read("pilot.csv" if "--pilot" in sys.argv else "heldout.csv")
+challenge = "--challenge" in sys.argv
+if challenge:
+    held = read("challenge.csv")
+    previous = read("heldout.csv")
+    assert len({r["family"] for r in held}) == len(held)
+    assert not {r["family"] for r in previous} & {r["family"] for r in held}
+    assert not {r["subject"].casefold() for r in previous} & {r["subject"].casefold() for r in held}
 pilot = read("pilot.csv")
 if "--pilot" not in sys.argv:
     assert not {r["family"] for r in pilot} & {r["family"] for r in held}
@@ -53,6 +60,15 @@ try:
         assert actual["priority"] == expected["priority"] and actual["id"] == str(i)
         assert actual["email"] == "[redacted]"
         expected["actual"] = actual["queue"]
+    if challenge:
+        edited = queues.copy()
+        edited[0] = "review"
+        for fmt in ("json", "csv", "md"):
+            output = post("export", id=data["id"], queues=edited, format=fmt).decode("utf8")
+            assert "hidden@example.invalid" not in output
+            assert all(t["subject"] not in output for t in held)
+            if fmt == "json":
+                assert json.loads(output)[0]["queue"] == "review"
     post("quit")
     assert app.wait(timeout=5) == 0
 finally:
@@ -82,5 +98,6 @@ for key in ["language", "priority"]:
 for t in held:
     if t["actual"] not in ["review", t["expected"]]:
         print("\nIncorrect automatic route:", t["language"], t["family"], "=>", t["actual"])
-assert sum(q != "review" for q in queues) >= len(held) * 0.35
-assert sum(t["actual"] == t["expected"] == "review" for t in held) >= sum(t["expected"] == "review" for t in held) * 0.75
+if not challenge:
+    assert sum(q != "review" for q in queues) >= len(held) * 0.35
+    assert sum(t["actual"] == t["expected"] == "review" for t in held) >= sum(t["expected"] == "review" for t in held) * 0.75
