@@ -24,6 +24,14 @@ fn tokens(s: &str) -> impl Iterator<Item = String> + '_ {
 }
 
 impl Bayes {
+    pub fn mixed(&self, text: &str) -> bool {
+        self.counts
+            .values()
+            .filter(|counts| tokens(text).any(|t| counts.contains_key(&t)))
+            .take(2)
+            .count()
+            > 1
+    }
     pub fn teach(&mut self, label: &str, text: &str) {
         let counts = self.counts.entry(label.into()).or_default();
         for token in tokens(text) {

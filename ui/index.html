@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slipweft · Support inbox</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/desk.js"></script></head>
+<body>
+<header><div class="bar"><div class="brand"><img src="/mark.svg" width="37" height="37" alt="">Slipweft</div>
+<ol aria-label="Workflow" id="steps"><li aria-current="step">Import</li><li>Review</li><li>Export</li></ol>
+<div class="actions"><button class="plain" id="how"><i data-icon="help"></i>Help</button><button class="plain" id="exit"><i data-icon="exit"></i>Quit</button></div></div></header>
+<main>
+<div id="error" role="alert" tabindex="-1" hidden></div>
+<section id="intro">
+<div class="eyebrow"><span></span> Support workspace</div>
+<h1 tabindex="-1">Sort your support <em>inbox.</em></h1>
+<p class="lead">Turn ticket files into a clean, prioritized queue. Review every suggestion before you export.</p>
+<div class="layout">
+<div class="panel inputs">
+<div class="row"><h2>Import tickets</h2><button class="link" id="sample"><i data-icon="play"></i>Try sample tickets</button></div>
+<div id="drop">
+<svg class="art" viewBox="0 0 200 112" fill="none" aria-hidden="true">
+<ellipse cx="100" cy="99" rx="75" ry="6" fill="#e3e7df"/>
+<g stroke="#356355" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M43 66l13-31h88l13 31v25H43z" fill="#aec4b7"/>
+<g transform="rotate(-11 95 55)"><rect x="61" y="15" width="72" height="60" rx="4" fill="#ddaa79" stroke="#97582f"/><path d="M70 26h34m-34 6h45" stroke="#97582f"/></g>
+<g transform="rotate(9 100 58)"><rect x="70" y="23" width="72" height="63" rx="4" fill="#fefcf5"/><path d="M81 33h23m-23 6h43" stroke="#91ab9c"/></g>
+<rect x="59" y="44" width="80" height="48" rx="4" fill="#f6f2e8"/><path d="M61 46l38 26 38-26"/>
+<path d="M43 65h38l6 10h26l6-10h38v25q0 7-7 7H50q-7 0-7-7z" fill="#82a595"/>
+<path d="M88 85h24" stroke="#fefcf5" stroke-width="3"/>
+<path d="M28 45l8 3m-1-17 6 7m118-12 5-7m-1 17 9-3" stroke="#b7683f" stroke-width="2.5"/>
+</g></svg>
+<h3 id="dropTitle">Drop your ticket files here</h3>
+<p>CSV, Markdown or TXT · Up to 20 files</p>
+<input id="picker" hidden type="file" multiple accept=".csv,.md,.txt"><button id="browse" class="primary"><i data-icon="folder"></i>Choose files</button>
+</div>
+<ul id="files" aria-label="Selected files"></ul>
+<div class="row hint"><button id="guide" class="plain"><i data-icon="book"></i>File requirements</button><a href="/example.csv" download="tickets.csv"><i data-icon="down"></i>Example CSV</a></div>
+</div>
+<div class="panel presets"><h2>Choose a workflow</h2>
+<label><input type="radio" name="mode" value="triage" checked><i data-icon="route"></i><span><b>Ticket triage</b>Suggest queues, flag uncertain tickets and mask email addresses.</span></label>
+<label><input type="radio" name="mode" value="audit"><i data-icon="check"></i><span><b>Priority audit</b>Check for duplicate IDs and invalid priorities. Export only IDs and priorities.</span></label>
+<button class="primary" id="run" disabled>Review tickets<i data-icon="arrow"></i></button>
+<small id="ready" role="status">Choose files or try the sample to begin.</small>
+</div>
+</div></section>
+<section id="review" hidden>
+<div class="row"><button class="link" id="back"><i data-icon="back"></i>Back to import</button><button class="plain" id="reset"><i data-icon="reset"></i>Start over</button></div>
+<div class="row heading"><h1 tabindex="-1">Review <em>tickets.</em></h1><button class="primary" id="next">Export tickets<i data-icon="arrow"></i></button></div>
+<p id="status"></p><div class="stats" id="stats"></div>
+<div id="notice"></div>
+<div class="panel sheet">
+<div class="row tools"><input type="search" id="search" aria-label="Search by ticket ID" placeholder="Search by ticket ID"><select id="filter" aria-label="Filter by queue"></select><select id="priority" aria-label="Filter by priority"><option value="">All priorities</option><option>High</option><option>Normal</option><option>Low</option></select><span id="count" aria-live="polite"></span></div>
+<div class="scroll"><table><thead id="columns"></thead><tbody id="records"></tbody></table></div>
+<div class="row pages"><button id="prev" class="plain">Previous</button><span id="page"></span><button id="more" class="plain">Next</button></div>
+</div></section>
+<footer><span><i data-icon="shield"></i>Local processing · Files stay on this device</span><span>Slipweft &nbsp; / &nbsp; v1.0</span></footer>
+</main>
+<dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2 id="helpTitle">How Slipweft works</h2>
+<p><b>1. Import.</b> Select UTF-8 files or try eight synthetic tickets. Use up to 20 files, 500 KiB each, 2 MB total and 2,000 tickets. CSV uses a header and one row per ticket.</p>
+<pre>id,priority,email,subject
+T01,high,a@example.invalid,Refund request</pre>
+<p>For Markdown or TXT use one ticket per file.</p>
+<pre>id: T01
+priority: high
+email: a@example.invalid
+subject: Refund request</pre>
+<p>Use unique IDs (letters A–Z, digits, dots, dashes or underscores) without personal data. Priority must be high, normal or low. Priority audit needs only ID and priority.</p>
+<p><b>2. Review.</b> Ticket triage uses a small local naïve Bayes model trained on six examples. Check each suggestion against your original files. Choose a queue to correct it, or leave it for review. No messages are sent.</p>
+<p><b>3. Export.</b> Download the full batch, including filtered-out rows. Subjects and extra fields are omitted. Emails are masked in triage. Reloading clears the view. Quit ends the session.</p>
+<a href="/example.csv" download="tickets.csv"><i data-icon="down"></i>Download example CSV</a></dialog>
+<dialog id="exports" aria-labelledby="exportTitle"><form method="dialog"><button class="close" aria-label="Back to review">×</button></form><h2 id="exportTitle">Export your tickets</h2><p id="scope"></p><p id="pending"></p><div id="formats"></div><p id="feedback" role="status"></p><button class="link" id="return">Return to review</button></dialog>
+<dialog id="confirm" aria-labelledby="question"><h2 id="question"></h2><p id="explain"></p><form method="dialog" class="actions"><button class="plain" autofocus>Cancel</button><button class="primary" value="yes" id="yes">Continue</button></form></dialog>
+</body></html>

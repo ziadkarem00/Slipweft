@@ -1,12 +1,45 @@
 # Slipweft
 
-Turn a folder of support tickets into a review queue without sending text off the machine. One Rust command reads CSV, Markdown and plain text, checks required fields, masks contact details and writes a table for people plus structured files for downstream tools.
+**Sort support tickets on your Windows PC.** Import ticket files, review suggested queues and download a clean spreadsheet or report. No sign-in, API key or terminal required.
 
-**[Example workflow](examples/triage.flow) · [Ground truth](examples/expected.csv) · [Measurements](measurements.txt) · [CI](.github/workflows/ci.yml)**
+[**Download Slipweft for Windows x64**](https://github.com/ziadkarem00/Slipweft/releases/download/v1.0.0/Slipweft-v1.0.0-windows-x64.zip) · [SHA-256 checksum](https://github.com/ziadkarem00/Slipweft/releases/download/v1.0.0/SHA256SUMS.txt) · [Watch the short demo](docs/demo.gif)
 
-## Try it
+![Slipweft showing file selection, sample tickets and the two available workflows](docs/import.png)
 
-From the repository root with stable Rust and Cargo, run the following. The initial build downloads dependencies. The executable runs offline.
+## Start here
+
+1. Right-click the downloaded ZIP and choose **Extract All**. Open the extracted folder and double-click **slipweft.exe**. The app opens in your default browser. Keep the tab open.
+2. Click **Try sample tickets**. You’ll see eight synthetic tickets. Choose **Needs review** in the queue filter. On T05, change **Delivery** to **Billing** because the customer wants a refund.
+3. Click **Export tickets** and choose **CSV** for a spreadsheet, **JSON** for another app or **Markdown** for a report. Find the file in browser downloads. Filters affect the view only. Exports include all tickets.
+
+Use **Start over** for a new batch or **Quit** to end the local session. The executable is portable and unsigned. Check the published checksum before running it. The application does not require administrator rights.
+
+![Review screen with eight validated tickets and a mixed request flagged for a human decision](docs/review.png)
+
+## Bring your own tickets
+
+Drag files onto the import area or use **Choose files**. Select **Review tickets** when ready. The included [sample CSV](examples/inbox/01.csv) shows the column names. For [Markdown](examples/inbox/02.md) or [text](examples/inbox/03.txt), put one ticket in each file with one field per line.
+
+| Workflow | Required fields | What you get |
+| --- | --- | --- |
+| Ticket triage | id, priority, email, subject | ID, priority, masked email and suggested or corrected queue |
+| Priority audit | id, priority | Unique IDs and normalized priorities, without classification |
+
+Use non-sensitive, unique IDs of up to 80 ASCII letters, digits, dots, dashes or underscores. Priorities are high, normal or low. The app stops on invalid data and identifies the file and record to fix. Use UTF-8, up to 20 files, 500 KiB each, 2 MB total and 2,000 tickets. Each file can have up to 10,001 lines. CSV supports 64 columns. Triage subjects are limited to 4,096 bytes.
+
+### What needs human review?
+
+Triage uses a small offline naïve Bayes classifier trained on six synthetic examples. It suggests Billing, Access or Delivery. Unknown or tied topics go to review. When a subject contains words from multiple queues, the app flags the suggestion. Confirm it, choose a different queue, or leave the ticket for review. Unconfirmed mixed tickets export as `review`. Always check the source before acting.
+
+### Your data
+
+The browser talks to a temporary server on 127.0.0.1. The app checks the host, origin and a random per-session key. It accepts selected file contents, never local paths. The desktop workflow keeps results in memory and writes no ticket history. The browser handles downloads. Use a private folder. IDs remain visible. Email fields are masked and subject lines and extra fields are omitted. Slipweft never sends messages or forwards tickets to a hosted service.
+
+Reloading clears the view and unsaved corrections. **Quit** stops the server. Closing just the tab allows up to ten minutes before the idle server exits. If the browser does not open, check your default browser setting and relaunch.
+
+## Developer guide
+
+The original CLI, workflow language, evaluation and [v0.1.0 source release](https://github.com/ziadkarem00/Slipweft/releases/tag/v0.1.0) remain available. Run `cargo run --locked` to open the app. For a CLI workflow, use the following commands from the repository root with stable Rust. Only the initial dependency download needs a network connection.
 
 ```sh
 cargo run --locked -- examples/audit.flow examples/inbox
@@ -14,23 +47,7 @@ cargo run --locked -- examples/triage.flow examples/inbox --provider bayes --dry
 cargo run --locked -- examples/triage.flow examples/inbox --provider bayes
 ```
 
-### CLI demo on Windows
-
-```text
-dry-run records=8 exports=3 provider=bayes
-records=8 exports=3 provider=bayes output=runs\1798590796010709200-9448
-```
-
-Open `records.md` inside the printed directory. Here are four rows from that run.
-
-| email | id | priority | queue |
-| --- | --- | --- | --- |
-| [redacted] | T01 | high | billing |
-| [redacted] | T02 | low | access |
-| [redacted] | T03 | normal | delivery |
-| [redacted] | T04 | high | review |
-
-Every normal run gets a new directory under `runs/` in the working directory. Its name combines Unix nanoseconds and process ID. A readable, complete `run.json` records counts, formats, provider and elapsed microseconds. Ignore directories missing valid metadata after an interrupted write. A dry run parses, validates and renders in memory without creating run files. Errors go to stderr with exit code 1.
+Every normal CLI run gets a new directory under `runs/` in the working directory. Its name combines Unix nanoseconds and process ID. A readable, complete `run.json` records counts, formats, provider and elapsed microseconds. Ignore directories missing valid metadata after an interrupted write. A dry run parses, validates and renders in memory without creating run files. Errors go to stderr with exit code 1.
 
 ## Write a workflow
 
@@ -70,11 +87,17 @@ python evaluate.py target/debug/slipweft.exe
 
 Use Python 3.10+ and omit .exe on Linux/macOS. Adjust the executable path if CARGO_TARGET_DIR is set. The [evaluator](evaluate.py) compares JSON and CSV on every run, checks repeatability, scores each field and fails on extraction errors or fewer than seven correct routes.
 
-On Windows 10, i7-6500U, Rust 1.99.1 debug build, the **median was 15.129 ms** with sample variance **56.709 ms²**. One warm-up was discarded before 11 process launches in fresh temporary directories. Timings include startup, training, file reads, transformations, three exports and metadata writes. They exclude compilation, directory setup, verification and cleanup. [Raw timings](measurements.txt) include a 40 ms outlier.
+For the original v0.1.0 CLI on Windows 10, i7-6500U, Rust 1.99.1 debug build, the **median was 15.129 ms** with sample variance **56.709 ms²**. One warm-up was discarded before 11 process launches in fresh temporary directories. Timings include startup, training, file reads, transformations, three exports and metadata writes. They exclude compilation, directory setup, verification and cleanup. [Raw timings](measurements.txt) include a 40 ms outlier.
 
 ## Architecture and limits
 
-[Library](src/lib.rs) → ordered in-memory rows → workflow steps and optional provider → final schema check → [CLI renderers and run history](src/main.rs). Only csv and serde_json are direct dependencies.
+[Library](src/lib.rs) → ordered in-memory rows → workflow steps and optional provider → final schema check → [CLI renderers and run history](src/main.rs). The [desktop adapter](src/desk.rs) narrows this engine to two fixed workflows. A small [HTTP server](src/web.rs) serves the embedded [frontend](ui) and checks queue edits against the active batch. Direct dependencies are csv, serde_json and getrandom.
+
+### Test and package
+
+[CI](.github/workflows/ci.yml) runs Rust tests, formatting, Clippy, the original evaluation and a loopback smoke test. Pull requests also build the Windows x64 ZIP, generate SHA-256 and launch the extracted program. To repeat the desktop check locally run `python tests/desktop.py target/debug/slipweft.exe` after building. For the optional browser test, copy [browser.cjs](tests/browser.cjs) to a scratch directory with playwright-core installed and run `node browser.cjs PATH_TO_EXE PATH_TO_EXAMPLES_INBOX` there with Edge installed. Screenshots are written to that directory.
+
+### CLI data handling
 
 Use small, trusted local batches and a private working directory. Redaction is explicit and field-based. Other fields can still contain sensitive data. Exported files are unencrypted, and Markdown is intended for trusted text. No recursive traversal, general Markdown parser, background service or automatic ticket submission.
 

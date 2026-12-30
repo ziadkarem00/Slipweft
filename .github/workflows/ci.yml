@@ -1,5 +1,9 @@
-name: CLI
-on: [push, pull_request]
+name: Slipweft
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -12,3 +16,20 @@ jobs:
       - run: cargo test --locked
       - run: cargo build --locked
       - run: python3 evaluate.py target/debug/slipweft
+      - run: python3 tests/desktop.py target/debug/slipweft
+  windows:
+    if: github.event_name != 'push'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: python evaluate.py target/release/slipweft.exe
+      - run: ./packaging/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Slipweft-windows-x64
+          if-no-files-found: error
+          path: |
+            Slipweft-v1.0.0-windows-x64.zip
+            SHA256SUMS.txt
