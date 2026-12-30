@@ -1,3 +1,5 @@
+mod desk;
+mod web;
 use slipweft::{
     parse,
     provider::{Bayes, Mock, Provider},
@@ -61,7 +63,12 @@ fn render(batch: &Batch, fmt: &str) -> Result<Vec<u8>, String> {
 fn execute() -> Result<(), String> {
     let start = Instant::now();
     let mut args = env::args().skip(1);
-    let flow = args.next().ok_or(USAGE)?;
+    let Some(flow) = args.next() else {
+        return web::serve(true);
+    };
+    if flow == "--serve" {
+        return web::serve(false);
+    }
     if flow == "--help" {
         println!("{USAGE}");
         return Ok(());
